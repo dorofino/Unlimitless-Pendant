@@ -1,0 +1,20 @@
+# Limitless/Meta binaries: never publish
+APK/
+
+# Personal recordings and raw BLE captures
+captures/
+*.log
+*.ogg
+*.wav
+
+# Anything derived from Limitless's app: decompiles, extraction scripts, scratch notes
+local/
+decompiled/
+jadx/
+*.hasm
+index.android.bundle*
+
+# Python
+__pycache__/
+*.pyc
+.venv/

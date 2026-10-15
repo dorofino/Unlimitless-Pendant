@@ -1,0 +1,461 @@
+// Limitless Pendant BLE protocol: protobuf field tables.
+// Device-side messages (bare names) plus the two BLE fragment envelopes, transcribed from
+// the app's message definitions; the js: numbers are line references into our local,
+// unpublished decompile and only matter for re-checking a field. Trust field numbers and names;
+// a few fields may be attributed to a neighbouring message where a nested type boundary was missed,
+// so re-check the owner before relying on it. See docs/protocol-notes.md for what each message does.
+
+message AudioRecordingStatus {
+  uint64 absolute_timestamp_ms = 1;   // js:1005645
+  enum(None) status = 2;   // js:1005647
+}
+
+message AudioRecordingPacket {
+  message(None) frames = 3;   // js:1005658
+  uint32 byte_size = 4;   // js:1005665
+}
+
+message AudioFrame {
+  bytes data = 1;   // js:1006003
+}
+
+message FlashPage {
+  uint64 absolute_timestamp_ms = 1;   // js:1016071
+  uint64 boot_uptime_ms = 2;   // js:1016073
+  message(None) chunks = 3;   // js:1016075
+}
+
+message Chunk {
+  int32 time_offset_ms = 1;   // js:1016391
+  message(None) audio_data = 2;   // js:1016393
+  message(None) button_status = 3;   // js:1016400
+  message(None) wifi_status = 4;   // js:1016413
+  message(None) ble_status = 5;   // js:1016426
+  message(None) battery_status = 6;   // js:1016433
+  message(None) usb_status = 7;   // js:1016446
+  message(None) imu_data = 8;   // js:1016459
+  message(None) recording_status = 9;   // js:1016466
+  message(None) log_output = 10;   // js:1016479
+  message(None) runtime_status = 11;   // js:1016486
+  message(None) storage_status = 12;   // js:1016493
+  message(None) cpu_status = 13;   // js:1016500
+}
+
+message CodecType {
+  bytes pcm_omni_mic_data = 1;   // js:1017219
+  bytes pcm_directional_mic_data = 2;   // js:1017221
+  bytes pcm_beamforming_data = 3;   // js:1017223
+  bytes codec_beamforming_data = 4;   // js:1017225
+  bytes codec_manual_beamforming_data = 5;   // js:1017227
+  bytes reserved_1 = 6;   // js:1017229
+  bytes pcm_manual_beamforming_data = 7;   // js:1017231
+  bool did_start_recording = 8;   // js:1017233
+  bool did_stop_recording = 9;   // js:1017235
+  enum(None) codec_type = 10;   // js:1017237
+}
+
+message PendantAudioData {
+  uint32 num_frames = 11;   // js:1017246
+  uint32 degree_of_arrival = 12;   // js:1017248
+  message(None) encrypted_codec_beamforming_data = 13;   // js:1017250
+}
+
+message BleState {
+  enum(None) state = 1;   // js:1017862
+}
+
+message BleStatus {
+  int32 rssi = 2; [opt]   // js:1017872
+  uint32 uptime = 3; [opt]   // js:1017874
+  uint32 error_code = 4; [opt]   // js:1017876
+}
+
+message ImuReading {
+  float x = 1;   // js:1018190
+  float y = 2;   // js:1018192
+  float z = 3;   // js:1018194
+}
+
+message ImuData {
+  message(None) accel = 1;   // js:1018485
+  message(None) gyro = 2;   // js:1018493
+}
+
+message LogOutput {
+  string output = 1;   // js:1018781
+}
+
+message ThreadUsage {
+  string thread_name = 1;   // js:1019016
+  uint32 stack_used = 2;   // js:1019018
+  uint32 stack_size = 3;   // js:1019020
+  uint32 total_cpu_percentage = 4;   // js:1019022
+}
+
+message ResetSource {
+  uint64 uptime = 1;   // js:1019345
+  uint64 libc_heap_size = 2;   // js:1019347
+  uint64 libc_heap_used = 3;   // js:1019349
+  uint64 libc_heap_max_used = 4;   // js:1019351
+  uint64 sys_heap_size = 5;   // js:1019353
+  uint64 sys_heap_used = 6;   // js:1019355
+  uint64 sys_heap_max_used = 7;   // js:1019357
+  enum(None) reset_source = 8;   // js:1019359
+}
+
+message RuntimeStatus {
+  message(None) thread_usage = 9;   // js:1019368
+}
+
+message CpuClockSpeed {
+  enum(None) cpu_clock_speed = 1;   // js:1019868
+}
+
+message CpuStatus {
+  double cpu_percent = 2;   // js:1019878
+}
+
+message StorageStatus {
+  bool did_start_storage_session = 1;   // js:1020141
+  bool did_stop_storage_session = 2;   // js:1020143
+}
+
+message EncryptedBytes {
+  bytes nonce = 1;   // js:1020405
+  bytes ciphertext = 2;   // js:1020407
+  bytes authentication_tag = 3;   // js:1020409
+  uint32 packet_offsets = 4;   // js:1020411
+}
+
+message WiFiSecurityType {
+  string ssid = 1;   // js:1021107
+  enum(None) security = 2;   // js:1021109
+}
+
+message WiFiFrequencyBandType {
+  bytes password = 3;   // js:1021118
+  bytes bssid = 4; [opt]   // js:1021120
+  enum(None) band = 5; [opt]   // js:1021122
+}
+
+message WiFiMFPType {
+  uint32 channel = 6; [opt]   // js:1021131
+  enum(None) mfp = 7; [opt]   // js:1021133
+}
+
+message WiFiCredentials {
+  uint32 priority = 8; [opt]   // js:1021142
+}
+
+message WifiState {
+  enum(None) state = 1;   // js:1021574
+}
+
+message WifiStatus {
+  int32 rssi = 2;   // js:1021584
+  uint32 uptime = 3;   // js:1021586
+  string ssid = 4;   // js:1021588
+}
+
+message RecordState {
+  enum(None) recording_state = 1;   // js:1021909
+}
+
+message RecordSource {
+  enum(None) recording_source = 2; [opt]   // js:1021919
+}
+
+message RecordingStatus {
+  uint32 vad_level = 3; [opt]   // js:1021928
+}
+
+message UsbState {
+  enum(None) state = 1;   // js:1022213
+  uint32 voltage = 2;   // js:1022464
+  int32 current = 3;   // js:1022466
+  int32 temperature = 4;   // js:1022468
+  uint32 soc = 5;   // js:1022470
+  uint32 capacity = 6;   // js:1022472
+  bool over_operating_temperature = 7;   // js:1022474
+  bool under_operating_temperature = 8;   // js:1022476
+  enum(None) usb_state = 9;   // js:1022478
+}
+
+message BatteryState {
+  enum(None) state = 1;   // js:1022454
+}
+
+message ButtonEvent {
+  enum(None) button_event = 1;   // js:1022948
+}
+
+message ButtonStatus {
+  bool physical_button = 2;   // js:1022958
+  uint32 num_short_presses_since_boot = 3;   // js:1022960
+  uint32 num_long_presses_since_boot = 4;   // js:1022962
+  uint32 num_double_presses_since_boot = 5;   // js:1022964
+  uint64 button_event_absolute_timestamp_ms = 6;   // js:1022966
+  uint32 short_press_duration_ms = 7;   // js:1022968
+  uint32 long_press_duration_ms = 8;   // js:1022970
+}
+
+message RealTimeAudioData {
+  uint32 stream_id = 1;   // js:1023543
+  uint64 first_frame_index = 2;   // js:1023545
+  uint64 ts_ms = 3;   // js:1023547
+  bytes opus_packet = 4;   // js:1023549
+  uint32 frame_sizes = 5;   // js:1023551
+}
+
+message RealTimeAudioAck {
+  uint32 stream_id = 1;   // js:1023975
+  uint64 ack_index = 2;   // js:1023977
+  uint64 missing_indices = 3;   // js:1023979
+  uint32 free_amplifier_queue_slots = 4;   // js:1023981
+  uint32 free_speaker_queue_slots = 5;   // js:1023983
+  uint32 free_ble_queue_slots = 6;   // js:1023985
+}
+
+message DeviceInfoMsg {
+  uint64 device_id = 1;   // js:1024675
+  string serial_num = 2;   // js:1024677
+  string firmware_ver = 3;   // js:1024679
+  uint32 storage_version = 4;   // js:1024681
+  uint64 storage_instance = 5;   // js:1024683
+  uint32 storage_run = 6;   // js:1024685
+  bytes wifi_mac_address1 = 7;   // js:1024687
+  bytes wifi_mac_address2 = 8;   // js:1024689
+  bytes ble_mac_address = 9;   // js:1024691
+  uint32 oldest_flash_page = 10;   // js:1024693
+  int32 newest_flash_page = 11;   // js:1024695
+  uint32 battery_percent = 12;   // js:1024697
+  message(None) debug_features = 13;   // js:1024699
+  message(None) device_status = 14;   // js:1024706
+  bytes device_audio_encryption_pub_key = 15;   // js:1024713
+  uint32 factory_reset_id = 16;   // js:1024715
+}
+
+message AuthenticateIngestMessage {
+  string ingest_token = 1;   // js:1025398
+  string language = 2;   // js:1025400
+}
+
+message DeviceIngestType {
+  enum(None) ingest_type = 1;   // js:1025784
+}
+
+message FlashPageError {
+  uint32 session = 2;   // js:1025796
+  uint32 run = 3;   // js:1025798
+  uint64 seq = 4;   // js:1025800
+  uint32 index = 5;   // js:1025802
+  bytes flash_page = 6;   // js:1025804
+  enum(None) flash_page_error = 7;   // js:1025806
+}
+
+message SetCurrentTimeResponse {
+  uint64 rtc_sync_relative_timestamp = 1;   // js:1026233
+  uint32 invalid_rtc_reset_count = 2;   // js:1026235
+  uint32 rtc_sync_session_number = 3;   // js:1026237
+}
+
+message PendantSyncMode {
+  message(None) wifi_status = 1;   // js:1026532
+  message(None) server_info = 2;   // js:1026546
+  message(None) vad_threshold = 3;   // js:1026553
+  uint32 led_brightness = 4; [opt]   // js:1026560
+  message(None) storage_state = 5;   // js:1026562
+  enum(None) sync_mode = 6; [opt]   // js:1026569
+}
+
+message DeviceStatus {
+  message(None) recording_status = 7;   // js:1026586
+  bool has_all_fields = 8;   // js:1026599
+  message(None) battery_status = 9;   // js:1026601
+}
+
+message StorageState {
+  uint32 oldest_flash_page = 1;   // js:1027153
+  int32 newest_flash_page = 2;   // js:1027155
+  uint32 current_storage_session = 3;   // js:1027157
+  uint32 free_capture_pages = 4;   // js:1027159
+  uint32 total_capture_pages = 5;   // js:1027161
+}
+
+message ServerCommandErrorCategory {
+  enum(None) category = 1;   // js:1027510
+}
+
+message ServerCommandRequestError {
+  string error_message = 2;   // js:1027522
+}
+
+message RequestData {
+  int64 request_id = 1;   // js:1027787
+  bool do_not_ack = 2;   // js:1027789
+}
+
+message ResponseData {
+  int64 request_id = 1;   // js:1028055
+  message(None) error = 2;   // js:1028057
+}
+
+message PendantAllMsg {
+  message(None) device_info = 1;  [oneof content]   // js:1028337
+  message(None) storage_buffer = 2;  [oneof content]   // js:1028345
+  message(None) set_current_time_response = 3;  [oneof content]   // js:1028352
+  message(None) authenticate_ingest = 4;  [oneof content]   // js:1028359
+  message(None) device_status = 5;  [oneof content]   // js:1028366
+  message(None) battery_status = 7;  [oneof content]   // js:1028373
+  message(None) button_status = 8;  [oneof content]   // js:1028386
+  message(None) real_time_audio_data = 9;  [oneof content]   // js:1028399
+  message(None) real_time_audio_ack = 10;  [oneof content]   // js:1028412
+  message(None) response_data = 6;   // js:1028425
+}
+
+message ServerCommandMsg {
+  message(None) set_manufacturing_mode = 1;  [oneof content]   // js:1029108
+  message(None) set_mac_address = 2;  [oneof content]   // js:1029116
+  message(None) set_led = 3;  [oneof content]   // js:1029123
+  message(None) add_wifi_credentials = 4;  [oneof content]   // js:1029130
+  message(None) set_ble_pair = 5;  [oneof content]   // js:1029137
+  message(None) set_current_time = 6;  [oneof content]   // js:1029144
+  message(None) delete_flash_page = 7;  [oneof content]   // js:1029151
+  message(None) download_flash_pages = 8;  [oneof content]   // js:1029158
+  message(None) set_ingest_token = 9;  [oneof content]   // js:1029165
+  message(None) factory_reset_pendant = 10;  [oneof content]   // js:1029172
+  message(None) reset_device = 11;  [oneof content]   // js:1029179
+  message(None) authenticate_success_ack = 12;  [oneof content]   // js:1029186
+  message(None) set_device_name = 13;  [oneof content]   // js:1029193
+  message(None) get_device_info = 14;  [oneof content]   // js:1029200
+  message(None) unpair_bluetooth = 15;  [oneof content]   // js:1029207
+  message(None) set_debug_features = 16;  [oneof content]   // js:1029214
+  message(None) start_recording = 17;  [oneof content]   // js:1029221
+  message(None) stop_recording = 18;  [oneof content]   // js:1029228
+  message(None) connect_to_wifi = 19;  [oneof content]   // js:1029235
+  message(None) connect_to_backend = 20;  [oneof content]   // js:1029242
+  message(None) get_device_status = 21;  [oneof content]   // js:1029249
+  message(None) set_server_info = 22;  [oneof content]   // js:1029256
+  message(None) disconnect_wifi = 23;  [oneof content]   // js:1029263
+  message(None) set_vad_threshold = 24;  [oneof content]   // js:1029270
+  message(None) clear_pendant_storage = 25;  [oneof content]   // js:1029277
+  message(None) set_led_brightness = 26;  [oneof content]   // js:1029284
+  message(None) set_device_on_shipping_mode = 27;  [oneof content]   // js:1029291
+  message(None) set_audio_encryption_server_public_key = 28;  [oneof content]   // js:1029298
+  message(None) prepare_for_firmware_update = 29;  [oneof content]   // js:1029305
+  message(None) sync_firmware_update_state = 31;  [oneof content]   // js:1029312
+  message(None) push_opus_frames = 32;  [oneof content]   // js:1029319
+  message(None) real_time_audio_ack = 33;  [oneof content]   // js:1029326
+  message(None) real_time_audio_data = 34;  [oneof content]   // js:1029339
+  message(None) request_data = 30;   // js:1029352
+}
+
+message SetManufacturingMode {
+  bool enabled = 1;   // js:1031102
+}
+
+message SetMacAddress {
+  bytes mac_address1 = 1;   // js:1031336
+  bytes mac_address2 = 2;   // js:1031338
+}
+
+message SetLed {
+  bool red_enabled = 1;   // js:1031614
+  bool green_enabled = 2;   // js:1031616
+  bool blue_enabled = 3;   // js:1031618
+}
+
+message AddWifiCredentials {
+  message(None) cred = 1;   // js:1031908
+}
+
+message SetBLEPair {
+  string ble_pair = 1;   // js:1032172
+}
+
+message SetCurrentTime {
+  uint64 unix_timestamp_ms = 1;   // js:1032407
+}
+
+message DeleteFlashPage {
+  uint32 older_than_or_equal_to_index = 1;   // js:1032644
+}
+
+message DownloadFlashPages {
+  bool batch_mode_enabled = 1;   // js:1032879
+  bool real_time_mode_enabled = 2;   // js:1032881
+}
+
+message SetIngestToken {
+  string ingest_token = 1;   // js:1033143
+}
+
+message SetDeviceName {
+  string name = 1;   // js:1033622
+}
+
+message ManualBeamformDirection {
+  bool should_output_raw_omni_data = 1;   // js:1034101
+  bool should_output_raw_pdm_data = 2;   // js:1034103
+  bool should_output_raw_beamforming = 3;   // js:1034105
+  bool should_manually_beamform = 4;   // js:1034107
+  enum(None) manual_beamform_direction = 5;   // js:1034109
+}
+
+message SetDebugFeatures {
+  bool allow_recording_on_usb = 6;   // js:1034118
+  bool print_stopwatch_times = 7;   // js:1034120
+  bool print_ble_connection_info = 8;   // js:1034122
+  bool show_debug_led = 9;   // js:1034124
+  bool should_use_omni_and_skip_beamforming = 10;   // js:1034126
+}
+
+message UnpairBluetooth {
+  bool do_not_reset_device = 1;   // js:1034717
+}
+
+message SetServerInfo {
+  string server_url = 1;   // js:1035561
+  string server_port = 2;   // js:1035563
+}
+
+message SetVADThreshold {
+  uint32 vad_threshold_ms = 1;   // js:1035948
+}
+
+message SetLEDBrightness {
+  uint32 brightness = 1;   // js:1036183
+}
+
+message BatchIngestRequest {
+  message(None) messages = 1;   // js:1036417
+  string ble_identifier = 2; [opt]   // js:1036425
+}
+
+message SetServerPublicKey {
+  bytes server_pub_key = 1;   // js:1036820
+}
+
+message PushOpusFrames {
+  bytes opus_packet = 1;   // js:1037061
+  uint32 frame_sizes = 2;   // js:1037063
+  uint64 first_frame_index = 3;   // js:1037065
+}
+
+message FirmwareUpdateState {
+  enum(None) state = 1;   // js:1037425
+}
+
+message limitless.bridge.common.BLEMessageFromNativeToPendant {
+  uint32 index = 1;   // js:1123984
+  uint32 ble_fragment_seq = 2;   // js:1123986
+  uint32 num_fragments = 3;   // js:1123988
+  bytes payload = 4;   // js:1123990
+}
+
+message limitless.bridge.common.BLEMessageFromPendantToNative {
+  uint32 index = 1;   // js:1124318
+  uint32 ble_fragment_seq = 2;   // js:1124320
+  uint32 num_fragments = 3;   // js:1124322
+  bytes payload = 4;   // js:1124324
+}
